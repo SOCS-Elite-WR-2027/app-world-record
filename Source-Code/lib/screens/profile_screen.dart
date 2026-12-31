@@ -7,6 +7,7 @@ import '../widgets/toll_icon_badge.dart';
 import '../widgets/toll_section_header.dart';
 import 'change_password_screen.dart';
 import 'edit_profile_screen.dart';
+import 'vehicles_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key, this.onLogout});
@@ -154,9 +155,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
                 const Divider(),
                 ListTile(
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const VehiclesScreen()),
+                    );
+                  },
                   leading: const TollIconBadge(icon: Icons.directions_car_rounded, color: AppColors.tealAccent, size: 40, iconSize: 20),
                   title: Text('Primary vehicle', style: textTheme.bodySmall),
                   subtitle: Text('${_profile.vehicleClass} · ${_profile.vehicleNumber}', style: textTheme.titleSmall),
+                  trailing: Icon(Icons.chevron_right_rounded, color: scheme.onSurfaceVariant),
                 ),
               ],
             ),
