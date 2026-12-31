@@ -9,6 +9,7 @@ import 'change_password_screen.dart';
 import 'disputes_screen.dart';
 import 'edit_profile_screen.dart';
 import 'notifications_screen.dart';
+import 'saved_routes_screen.dart';
 import 'vehicles_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -182,6 +183,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   leading: const TollIconBadge(icon: Icons.manage_accounts_outlined, color: AppColors.navy500, size: 40, iconSize: 20),
                   title: Text('Edit profile', style: textTheme.titleSmall),
                   subtitle: Text('Update name, photo accent & vehicle', style: textTheme.bodySmall),
+                  trailing: Icon(Icons.chevron_right_rounded, color: scheme.onSurfaceVariant),
+                ),
+                const Divider(),
+                ListTile(
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const SavedRoutesScreen()),
+                    );
+                  },
+                  leading: const TollIconBadge(icon: Icons.bookmark_outline_rounded, color: AppColors.navy500, size: 40, iconSize: 20),
+                  title: Text('Saved routes', style: textTheme.titleSmall),
+                  subtitle: Text('Route history & toll comparison', style: textTheme.bodySmall),
                   trailing: Icon(Icons.chevron_right_rounded, color: scheme.onSurfaceVariant),
                 ),
                 const Divider(),
