@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'screens/analytics_screen.dart';
 import 'screens/dashboard_screen.dart';
+import 'screens/login_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/splash_screen.dart';
@@ -9,17 +10,19 @@ import 'screens/transactions_screen.dart';
 import 'screens/trips_screen.dart';
 import 'theme/app_theme.dart';
 
-enum _AppStage { splash, onboarding, home }
+enum _AppStage { splash, onboarding, auth, home }
 
 class TollMateApp extends StatefulWidget {
   const TollMateApp({
     super.key,
     this.showSplash = true,
     this.showOnboarding = true,
+    this.showAuth = true,
   });
 
   final bool showSplash;
   final bool showOnboarding;
+  final bool showAuth;
 
   @override
   State<TollMateApp> createState() => _TollMateAppState();
@@ -37,6 +40,8 @@ class _TollMateAppState extends State<TollMateApp> {
       _stage = _AppStage.splash;
     } else if (widget.showOnboarding) {
       _stage = _AppStage.onboarding;
+    } else if (widget.showAuth) {
+      _stage = _AppStage.auth;
     } else {
       _stage = _AppStage.home;
     }
@@ -92,11 +97,22 @@ class _TollMateAppState extends State<TollMateApp> {
     final Widget screen = switch (_stage) {
       _AppStage.splash => SplashScreen(
           onFinished: () => setState(() {
-            _stage = widget.showOnboarding ? _AppStage.onboarding : _AppStage.home;
+            if (widget.showOnboarding) {
+              _stage = _AppStage.onboarding;
+            } else if (widget.showAuth) {
+              _stage = _AppStage.auth;
+            } else {
+              _stage = _AppStage.home;
+            }
           }),
         ),
       _AppStage.onboarding => OnboardingScreen(
-          onComplete: () => setState(() => _stage = _AppStage.home),
+          onComplete: () => setState(() {
+            _stage = widget.showAuth ? _AppStage.auth : _AppStage.home;
+          }),
+        ),
+      _AppStage.auth => LoginScreen(
+          onAuthenticated: () => setState(() => _stage = _AppStage.home),
         ),
       _AppStage.home => _buildHome(),
     };

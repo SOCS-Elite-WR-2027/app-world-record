@@ -5,7 +5,7 @@ import 'package:tollmate/app.dart';
 void main() {
   testWidgets('Bottom navigation switches across all 5 tabs', (tester) async {
     await tester.pumpWidget(
-      const TollMateApp(showSplash: false, showOnboarding: false),
+      const TollMateApp(showSplash: false, showOnboarding: false, showAuth: false),
     );
 
     expect(find.text('Home'), findsOneWidget);
