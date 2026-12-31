@@ -5,6 +5,7 @@ import '../widgets/toll_card.dart';
 import '../widgets/toll_icon_badge.dart';
 import '../widgets/toll_section_header.dart';
 import '../widgets/toll_stat_tile.dart';
+import 'wallet_screen.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key, required this.onCalculate});
@@ -113,6 +114,34 @@ class DashboardScreen extends StatelessWidget {
           ),
           const SizedBox(height: 24),
           const TollSectionHeader(title: 'Highlights'),
+          const SizedBox(height: 12),
+          TollCard(
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const WalletScreen()),
+              );
+            },
+            child: Row(
+              children: [
+                const TollIconBadge(
+                  icon: Icons.account_balance_wallet_rounded,
+                  color: AppColors.tealAccent,
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('FASTag Wallet', style: textTheme.titleMedium),
+                      const SizedBox(height: 2),
+                      Text('Balance, issuer & low-balance alerts', style: textTheme.bodySmall),
+                    ],
+                  ),
+                ),
+                Icon(Icons.chevron_right_rounded, color: scheme.onSurfaceVariant),
+              ],
+            ),
+          ),
           const SizedBox(height: 12),
           TollCard(
             onTap: onCalculate,
