@@ -7,6 +7,7 @@ import '../widgets/toll_icon_badge.dart';
 import '../widgets/toll_section_header.dart';
 import 'change_password_screen.dart';
 import 'edit_profile_screen.dart';
+import 'notifications_screen.dart';
 import 'vehicles_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -180,6 +181,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   leading: const TollIconBadge(icon: Icons.manage_accounts_outlined, color: AppColors.navy500, size: 40, iconSize: 20),
                   title: Text('Edit profile', style: textTheme.titleSmall),
                   subtitle: Text('Update name, photo accent & vehicle', style: textTheme.bodySmall),
+                  trailing: Icon(Icons.chevron_right_rounded, color: scheme.onSurfaceVariant),
+                ),
+                const Divider(),
+                ListTile(
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const NotificationsScreen()),
+                    );
+                  },
+                  leading: const TollIconBadge(icon: Icons.notifications_outlined, color: AppColors.skyAccent, size: 40, iconSize: 20),
+                  title: Text('Notifications & alerts', style: textTheme.titleSmall),
+                  subtitle: Text('Low & critical FASTag balance alerts', style: textTheme.bodySmall),
                   trailing: Icon(Icons.chevron_right_rounded, color: scheme.onSurfaceVariant),
                 ),
                 const Divider(),
