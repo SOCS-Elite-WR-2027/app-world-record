@@ -1,5 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/app_colors.dart';
+import '../widgets/toll_card.dart';
+import '../widgets/toll_icon_badge.dart';
+import '../widgets/toll_section_header.dart';
+import '../widgets/toll_stat_tile.dart';
+
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key, required this.onCalculate});
 
@@ -7,34 +13,127 @@ class DashboardScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    final scheme = Theme.of(context).colorScheme;
+
     return SafeArea(
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
+        padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
         children: [
-          Text('TollMate', style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800)),
-          const SizedBox(height: 4),
-          Text('Highway toll estimator', style: Theme.of(context).textTheme.titleMedium?.copyWith(color: colors.onSurfaceVariant)),
-          const SizedBox(height: 24),
-          Container(
-            padding: const EdgeInsets.all(22),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(colors: [colors.primary, colors.tertiary]),
-              borderRadius: BorderRadius.circular(24),
-            ),
+          Row(
+            children: [
+              const TollIconBadge(
+                icon: Icons.toll_rounded,
+                color: AppColors.white,
+                backgroundColor: AppColors.navy800,
+                size: 46,
+                iconSize: 24,
+                radius: 14,
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('TollMate', style: textTheme.headlineMedium),
+                    Text('Smart highway toll estimator', style: textTheme.bodyMedium),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 22),
+          TollGradientCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('PLANNING A TRIP?', style: TextStyle(color: Colors.white70, fontWeight: FontWeight.w700)),
-                const SizedBox(height: 8),
-                const Text('Estimate your highway toll costs', style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w800)),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: AppColors.white.withValues(alpha: 0.14),
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: const Text(
+                    'PLANNING A TRIP?',
+                    style: TextStyle(
+                      color: AppColors.white,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 0.8,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                const Text(
+                  'Estimate your highway toll costs before you drive',
+                  style: TextStyle(
+                    color: AppColors.white,
+                    fontSize: 22,
+                    fontWeight: FontWeight.w800,
+                    height: 1.25,
+                    letterSpacing: -0.3,
+                  ),
+                ),
                 const SizedBox(height: 18),
                 FilledButton.icon(
                   onPressed: onCalculate,
-                  style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: colors.primary),
-                  icon: const Icon(Icons.toll),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: AppColors.white,
+                    foregroundColor: AppColors.navy900,
+                  ),
+                  icon: const Icon(Icons.route_rounded),
                   label: const Text('Start estimate'),
                 ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 24),
+          const TollSectionHeader(title: 'Quick overview'),
+          const SizedBox(height: 12),
+          Row(
+            children: const [
+              Expanded(
+                child: TollStatTile(
+                  label: 'Saved trips',
+                  value: '0',
+                  icon: Icons.bookmark_outline_rounded,
+                  accentColor: AppColors.skyAccent,
+                ),
+              ),
+              SizedBox(width: 12),
+              Expanded(
+                child: TollStatTile(
+                  label: 'Total tolls',
+                  value: '₹0',
+                  icon: Icons.account_balance_wallet_outlined,
+                  accentColor: AppColors.tealAccent,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 24),
+          const TollSectionHeader(title: 'Highlights'),
+          const SizedBox(height: 12),
+          TollCard(
+            onTap: onCalculate,
+            child: Row(
+              children: [
+                const TollIconBadge(
+                  icon: Icons.local_shipping_outlined,
+                  color: AppColors.amberAccent,
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('Vehicle classes', style: textTheme.titleMedium),
+                      const SizedBox(height: 2),
+                      Text('Car, SUV, LCV, Bus & Truck toll rates', style: textTheme.bodySmall),
+                    ],
+                  ),
+                ),
+                Icon(Icons.chevron_right_rounded, color: scheme.onSurfaceVariant),
               ],
             ),
           ),
