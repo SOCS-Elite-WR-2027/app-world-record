@@ -1,10 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../models/toll_transaction.dart';
+import '../services/duplicate_detector_service.dart';
 import '../theme/app_colors.dart';
 import '../widgets/toll_card.dart';
 import '../widgets/toll_icon_badge.dart';
 import '../widgets/toll_section_header.dart';
+import 'duplicate_review_screen.dart';
 import 'transaction_detail_screen.dart';
 
 class TransactionsScreen extends StatefulWidget {
@@ -100,8 +102,25 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
           item.id.toLowerCase().contains(q);
     }).toList();
 
+    final duplicates = DuplicateDetectorService().detect(_items);
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Transactions')),
+      appBar: AppBar(
+        title: const Text('Transactions'),
+        actions: [
+          IconButton(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => DuplicateReviewScreen(flags: duplicates),
+                ),
+              );
+            },
+            icon: const Icon(Icons.fact_check_outlined),
+            tooltip: 'Check duplicates',
+          ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
         children: [
