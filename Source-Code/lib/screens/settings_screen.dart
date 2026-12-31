@@ -6,6 +6,7 @@ import '../widgets/toll_card.dart';
 import '../widgets/toll_icon_badge.dart';
 import '../widgets/toll_section_header.dart';
 import 'change_password_screen.dart';
+import 'help_centre_screen.dart';
 import 'notifications_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -185,6 +186,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   },
                 ),
               ],
+            ),
+          ),
+          const SizedBox(height: 24),
+          const TollSectionHeader(title: 'Support'),
+          const SizedBox(height: 12),
+          TollCard(
+            padding: EdgeInsets.zero,
+            child: ListTile(
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => const HelpCentreScreen()),
+                );
+              },
+              leading: const TollIconBadge(icon: Icons.help_outline_rounded, color: AppColors.tealAccent, size: 40, iconSize: 20),
+              title: Text('Help centre', style: textTheme.titleSmall),
+              subtitle: Text('FAQs, guides, troubleshooting & support', style: textTheme.bodySmall),
+              trailing: Icon(Icons.chevron_right_rounded, color: scheme.onSurfaceVariant),
             ),
           ),
           const SizedBox(height: 24),
