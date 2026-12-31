@@ -8,6 +8,7 @@ import '../widgets/toll_card.dart';
 import '../widgets/toll_icon_badge.dart';
 import '../widgets/toll_section_header.dart';
 import 'duplicate_review_screen.dart';
+import 'import_export_screen.dart';
 import 'suspicious_alerts_screen.dart';
 import 'transaction_detail_screen.dart';
 
@@ -111,6 +112,17 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
       appBar: AppBar(
         title: const Text('Transactions'),
         actions: [
+          IconButton(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const ImportExportScreen(existingTransactions: _items),
+                ),
+              );
+            },
+            icon: const Icon(Icons.import_export_rounded),
+            tooltip: 'Import / Export',
+          ),
           IconButton(
             onPressed: () {
               Navigator.of(context).push(
