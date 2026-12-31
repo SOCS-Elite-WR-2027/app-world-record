@@ -128,7 +128,15 @@ class _TollMateAppState extends State<TollMateApp> {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: _themeMode,
-      home: screen,
+      home: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 350),
+        switchInCurve: Curves.easeOutCubic,
+        switchOutCurve: Curves.easeInCubic,
+        child: KeyedSubtree(
+          key: ValueKey(_stage),
+          child: screen,
+        ),
+      ),
     );
   }
 }
