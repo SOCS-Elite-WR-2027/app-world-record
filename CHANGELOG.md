@@ -1,49 +1,38 @@
 # Changelog
 
-All notable commit-by-commit progressions for this project are documented in this file (most recent first).
+All notable changes to **TollMate** are documented in this file.
 
----
+## [v1.0.0] - 2026-12-31
 
-## [a2b4a70] - 2026-12-10 23:51:22 IST
+### Added
+- **Foundation (`538c1b0`)**: Set up TollMate preserving the existing `common-template` structure (`Source-Code/lib/`).
+- **Design System (`ec8f45f`)**: Added `AppColors` (navy blue & white palette), `AppTypography`, Material 3 light/dark `AppTheme`, and reusable widgets (`TollCard`, `TollGradientCard`, `TollIconBadge`, `TollStatTile`, `TollSectionHeader`).
+- **Splash & Onboarding (`c6987e9`)**: Added geometric `TollLogo` vector badge, animated `SplashScreen`, and 3-slide `OnboardingScreen`.
+- **5-Tab Navigation (`caf8140`)**: Added `NavigationBar` with **Home**, **Trips**, **Transactions**, **Analytics**, and **Profile** tabs and updated widget test.
+- **Authentication (`4b24625`)**: Added `AuthService`, `LoginScreen`, `RegisterScreen`, and `ForgotPasswordScreen` with validation and password visibility toggles.
+- **User Profile (`d1b0a36`)**: Added profile photo avatar/accent, personal info, `EditProfileScreen`, `ChangePasswordScreen`, and logout confirmation.
+- **Vehicle Management (`6cb8e42`)**: Added `Vehicle` model, multi-vehicle management (`VehiclesScreen`), and add/edit form (`VehicleFormScreen`) with FASTag ID and issuer bank details.
+- **FASTag Wallet (`0c4a923`)**: Added `WalletScreen` with balance hero card, quick recharge sheet, issuer/vehicle link, minimum balance slider, and low-balance warning banner.
+- **Transactions (`53a2771`)**: Added `TollTransaction` model, search bar, filter chips, and `TransactionDetailScreen` receipt breakdown.
+- **Trips (`40eaf81`)**: Added `Trip` model, `CreateTripScreen`, active/completed filters, toll expense totals, and trip completion action.
+- **Dynamic Dashboard (`5b4a645`)**: Upgraded `DashboardScreen` with wallet hero card, KPI stat tiles, 5-month spend chart, active trips, and recent transactions.
+- **Notifications & Alerts (`f2ff954`)**: Added `NotificationService` and `NotificationsScreen` for configurable low/critical balance alerts and preferences.
+- **Duplicate Detection (`602c835`)**: Added `DuplicateDetectorService` and `DuplicateReviewScreen` comparing reference ID, vehicle, amount, plaza, and time with review actions.
+- **Suspicious Verification (`25cf525`)**: Added `SuspiciousDetectorService` and `SuspiciousAlertsScreen` with **Normal**, **Needs Review**, and **Disputed** statuses.
+- **Disputes (`8e2ab95`)**: Added `Dispute` model, `CreateDisputeScreen` with evidence attachments, and `DisputesScreen` with status tracker.
+- **Interactive Analytics (`b610ef2`)**: Upgraded `AnalyticsScreen` with Weekly/Monthly/Yearly selectors and vehicle, route, and toll plaza breakdowns.
+- **Saved Routes (`7cafef9`)**: Added `SavedRoute` model and `SavedRoutesScreen` with route history and alternate route toll comparison.
+- **Import & Export (`6c67a1a`)**: Added `ReportService` and `ImportExportScreen` for validated CSV import with duplicate check and CSV/PDF-ready report export.
+- **Notification Centre (`312f7be`)**: Added unified `NotificationCentreScreen` for balance, duplicate, suspicious, trip, and dispute alerts.
+- **Security Hardening (`bd3604a`)**: Added `InputValidators`, `PrivacyUtils`, user-scoped `SecureStorageService`, and `AuthGuard`.
+- **Settings (`41b0609`)**: Added `SettingsScreen` for theme, language, currency, notifications, privacy, and account management.
+- **Help Centre (`34068bf`)**: Added `HelpCentreScreen` with FAQs, FASTag guides, troubleshooting, dispute guide, and support form.
+- **UI Polish (`0f0c7e1`)**: Added `TollAnimatedEntry`, `TollResponsiveBody`, `AnimatedSwitcher`, and cross-platform page transitions.
 
-- **Progression**: `a46535e` --> `57bde24` --> `a2b4a70`
-- **Old Commit Hash**: `a46535e`
-- **New Commit Hash**: `a2b4a70`
-- **Timestamp (IST)**: `2026-12-10 23:51:22 IST`
-- **Commit Message**: `chore(template): single-copy agent layout and 5-step build prompt`
+### Fixed
+- **Theme Compatibility (`ebd1113`)**: Replaced `CupertinoPageTransitionsBuilder` with `ZoomPageTransitionsBuilder` for `package:material_ui` compatibility.
 
-### Progression Summary
-Removed the duplicate root .agents/, keylogger/ and .opencode/commands copies so setup/ is the single home for the agent.
-Added a root opencode.json that registers the nested skill, loads setup/AGENTS.md and defines /commit from setup/COMMIT_COMMAND.md.
-Renamed the app folder SRC/ to Source-Code/ and rewrote PROMPT.md as a five-step build plan with commit checkpoints, screenshots, APK and AAB output.
-Deleted the 53.63 MB apk/app-release.apk artifact and repointed setup docs, SKILL.md and update_changelog.py to setup/ paths.
-
-### Keylogger Report
-setup/keylogger/Windows/logs/2026-12-10__22-20-26.log (6.8 KB) covers this session in VS Code on application-02.
-It records the OpenCode chat asking which files matter, the request to stop duplicating the agent, and the SRC to Source-Code rename.
-It also shows edits to PROMPT.md, README.md and COMMIT_COMMAND.md, plus typing /commit.
-A newer log, 2026-12-10__23-00-00.log, is empty, and no root keylogger/ logs exist because that folder was removed.
-
----
-
-## [a46535e] - 2026-12-10 22:34:40 IST
-
-- **Progression**: `None (Initial Commit)` --> `a46535e`
-- **Old Commit Hash**: `None (Initial Commit)`
-- **New Commit Hash**: `a46535e`
-- **Timestamp (IST)**: `2026-12-10 22:34:40 IST`
-- **Commit Message**: `first commit on the opencode`
-
-### Progression Summary
-Added the commit-progression-changelog-builder skill and the /commit slash command.
-Documented the mandatory two-commit changelog workflow in AGENTS.md and PROMPT.md.
-Promoted the keylogger to keylogger/ with logs/.gitkeep tracked and binaries/logs ignored.
-Captured the initial project template (docs, assets, APK) in the repository's first commit.
-
-### Keylogger Report
-keylogger/Windows/logs/ contains only .gitkeep; no promoted-keylogger .log exists for this session.
-The active keylogger is klog_main.exe (pid 11636) running from setup/keylogger/Windows/, writing to setup logs.
-Its newest log, 2026-12-10__22-20-26.log, records the VS Code edits and git add/commit typing behind this commit.
-No root-path keylog matched this commit; start the promoted keylogger/Windows copy to populate that folder.
-
----
+### Verification
+- `flutter pub get`: PASS
+- `flutter analyze --no-pub`: PASS (`No issues found!`)
+- `flutter test --no-pub`: PASS (`All tests passed!`)
