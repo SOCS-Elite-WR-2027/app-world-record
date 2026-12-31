@@ -2,11 +2,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/toll_transaction.dart';
 import '../services/duplicate_detector_service.dart';
+import '../services/suspicious_detector_service.dart';
 import '../theme/app_colors.dart';
 import '../widgets/toll_card.dart';
 import '../widgets/toll_icon_badge.dart';
 import '../widgets/toll_section_header.dart';
 import 'duplicate_review_screen.dart';
+import 'suspicious_alerts_screen.dart';
 import 'transaction_detail_screen.dart';
 
 class TransactionsScreen extends StatefulWidget {
@@ -103,11 +105,23 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
     }).toList();
 
     final duplicates = DuplicateDetectorService().detect(_items);
+    final assessments = SuspiciousDetectorService().assessAll(_items);
 
     return Scaffold(
       appBar: AppBar(
         title: const Text('Transactions'),
         actions: [
+          IconButton(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => SuspiciousAlertsScreen(assessments: assessments),
+                ),
+              );
+            },
+            icon: const Icon(Icons.shield_outlined),
+            tooltip: 'Verify deductions',
+          ),
           IconButton(
             onPressed: () {
               Navigator.of(context).push(
