@@ -53,7 +53,12 @@ class _TollMateAppState extends State<TollMateApp> {
       const TripsScreen(),
       const TransactionsScreen(),
       const AnalyticsScreen(),
-      const ProfileScreen(),
+      ProfileScreen(
+        onLogout: () => setState(() {
+          _selectedIndex = 0;
+          _stage = _AppStage.auth;
+        }),
+      ),
     ];
 
     return Scaffold(
