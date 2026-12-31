@@ -6,6 +6,7 @@ import '../widgets/toll_card.dart';
 import '../widgets/toll_icon_badge.dart';
 import '../widgets/toll_section_header.dart';
 import '../widgets/toll_stat_tile.dart';
+import 'notification_centre_screen.dart';
 import 'transaction_detail_screen.dart';
 import 'vehicles_screen.dart';
 import 'wallet_screen.dart';
@@ -82,6 +83,15 @@ class DashboardScreen extends StatelessWidget {
                     Text('Smart highway toll companion', style: textTheme.bodyMedium),
                   ],
                 ),
+              ),
+              IconButton(
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const NotificationCentreScreen()),
+                  );
+                },
+                icon: const Icon(Icons.notifications_outlined),
+                tooltip: 'Notification centre',
               ),
               IconButton(
                 onPressed: () {
