@@ -10,6 +10,7 @@ import 'disputes_screen.dart';
 import 'edit_profile_screen.dart';
 import 'notifications_screen.dart';
 import 'saved_routes_screen.dart';
+import 'settings_screen.dart';
 import 'vehicles_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -73,7 +74,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final scheme = Theme.of(context).colorScheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Profile')),
+      appBar: AppBar(
+        title: const Text('Profile'),
+        actions: [
+          IconButton(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const SettingsScreen()),
+              );
+            },
+            icon: const Icon(Icons.settings_outlined),
+            tooltip: 'Settings',
+          ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
         children: [
